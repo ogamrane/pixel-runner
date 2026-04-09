@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Runner Pet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <h1>PIXEL RUNNER PET</h1>
+        <p class="subtitle">Garmin-powered training companion</p>
+      </header>
+
+      <section class="pet-screen">
+        <canvas id="petCanvas" width="32" height="32" aria-label="Pixel runner pet"></canvas>
+        <div id="speech" class="speech">Booting runner core...</div>
+      </section>
+
+      <details class="garmin-drawer" id="garminDrawer">
+        <summary>
+          <span>GARMIN CONNECT</span>
+          <span class="hint">(toggle)</span>
+        </summary>
+        <section class="garmin-panel">
+          <div class="garmin-grid">
+            <input id="garminEmail" type="email" placeholder="Garmin email" autocomplete="username" />
+            <input id="garminPassword" type="password" placeholder="Garmin password" autocomplete="current-password" />
+          </div>
+          <div class="garmin-actions">
+            <button id="connectBtn">Connect</button>
+            <button id="syncBtn">Sync Data</button>
+            <button id="disconnectBtn" class="danger">Disconnect</button>
+          </div>
+          <div id="connectionStatus" class="connection-status">Status: offline</div>
+        </section>
+      </details>
+
+      <section class="training" aria-label="Training status">
+        <div class="training-title">RUNNING STATUS</div>
+        <div class="training-grid">
+          <div>STATE</div><div id="trainState">unknown</div>
+          <div>SCORE</div><div id="trainScore">0</div>
+          <div>LOAD 7D</div><div id="trainLoad">0</div>
+          <div>RUNS 7D</div><div id="trainRuns">0</div>
+          <div>DIST 7D</div><div id="trainDist">0 km</div>
+          <div>AVG PACE</div><div id="trainPace">0:00/km</div>
+          <div>STEPS</div><div id="trainSteps">0</div>
+          <div>SLEEP</div><div id="trainSleep">0h 0m</div>
+          <div>HYDRATION</div><div id="trainHydration">0 oz</div>
+          <div>WEIGHT</div><div id="trainWeight">0 lb</div>
+          <div>RHR</div><div id="trainRhr">0</div>
+          <div>VO2MAX</div><div id="trainVo2">0</div>
+          <div>LAST RUN</div><div id="trainLast">none</div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Pet stats">
+        <div class="stat-row">
+          <span>FUEL</span>
+          <div class="bar"><div id="hungerBar" class="fill"></div></div>
+          <span id="hungerVal">0</span>
+        </div>
+        <div class="stat-row">
+          <span>MORALE</span>
+          <div class="bar"><div id="happinessBar" class="fill"></div></div>
+          <span id="happinessVal">0</span>
+        </div>
+        <div class="stat-row">
+          <span>ENERGY</span>
+          <div class="bar"><div id="energyBar" class="fill"></div></div>
+          <span id="energyVal">0</span>
+        </div>
+        <div class="stat-row">
+          <span>LEGS</span>
+          <div class="bar"><div id="hygieneBar" class="fill"></div></div>
+          <span id="hygieneVal">0</span>
+        </div>
+        <div class="stat-row health-row">
+          <span>HEALTH</span>
+          <div class="bar"><div id="healthBar" class="fill"></div></div>
+          <span id="healthVal">0</span>
+        </div>
+      </section>
+
+      <section class="actions run-actions">
+        <button id="fuelBtn">Fuel Up</button>
+        <button id="easyRunBtn">Easy Run</button>
+        <button id="intervalBtn">Intervals</button>
+        <button id="longRunBtn">Long Run</button>
+        <button id="recoveryBtn">Recovery</button>
+        <button id="sleepBtn">Sleep</button>
+      </section>
+
+      <footer class="meta">
+        <div>Age: <span id="ageVal">0m</span></div>
+        <button id="resetBtn" class="danger">New Pet</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

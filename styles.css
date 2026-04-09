@@ -1,0 +1,260 @@
+:root {
+  --bg: #1e1a2e;
+  --accent: #49fcb1;
+  --accent-2: #ffcb6b;
+  --danger: #ff5c8a;
+  --text: #f2f5ff;
+  --muted: #b5b5d5;
+  --stroke: #08070f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 10%, #332b54, transparent 35%),
+    radial-gradient(circle at 80% 90%, #2a2945, transparent 40%),
+    var(--bg);
+  font-family: "Press Start 2P", system-ui, monospace;
+  color: var(--text);
+  padding: 20px 8px;
+}
+
+.shell {
+  width: min(96vw, 700px);
+  border: 4px solid var(--stroke);
+  background: linear-gradient(180deg, #332e4f, #241f37);
+  padding: 16px;
+  box-shadow: 0 0 0 4px #4f4375, 8px 8px 0 #08070f;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.garmin-panel,
+.training,
+.pet-screen {
+  margin-top: 14px;
+  border: 4px solid #000;
+  background: #141728;
+  padding: 10px;
+}
+
+.garmin-drawer {
+  margin-top: 12px;
+  border: 4px solid #000;
+  background: #161a2d;
+}
+
+.garmin-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffe08f;
+  font-size: 10px;
+  border-bottom: 3px solid #000;
+}
+
+.garmin-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.garmin-drawer .hint {
+  color: #a9b0d4;
+  font-size: 8px;
+}
+
+.garmin-drawer:not([open]) .garmin-panel {
+  display: none;
+}
+
+.training-title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: #ffe08f;
+}
+
+.garmin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+input {
+  border: 3px solid #000;
+  background: #0f0e1f;
+  color: #fff;
+  padding: 9px;
+  font: inherit;
+  font-size: 9px;
+}
+
+.garmin-actions {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+
+.connection-status {
+  margin-top: 8px;
+  border: 2px solid #000;
+  background: #0f1220;
+  color: #95ffd4;
+  font-size: 9px;
+  padding: 7px;
+}
+
+.pet-screen {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #151428, #0e0d1b);
+}
+
+#petCanvas {
+  width: 256px;
+  height: 256px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 4px solid #000;
+  background: repeating-linear-gradient(0deg, #1e2140, #1e2140 8px, #171a35 8px, #171a35 16px);
+}
+
+.speech {
+  width: 100%;
+  min-height: 56px;
+  border: 3px solid #000;
+  background: #111122;
+  padding: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.training-grid {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 6px;
+  font-size: 9px;
+}
+
+.training-grid div:nth-child(odd) {
+  color: #a9b0d4;
+}
+
+.stats {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  font-size: 10px;
+}
+
+.bar {
+  border: 2px solid #000;
+  background: #121224;
+  height: 16px;
+  padding: 1px;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2fffa0, #93ffdc);
+}
+
+.health-row .fill {
+  background: linear-gradient(90deg, #ff5c8a, #ffb0c6);
+}
+
+.actions {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.run-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+button {
+  font: inherit;
+  font-size: 9px;
+  color: #111;
+  background: var(--accent-2);
+  border: 3px solid #000;
+  padding: 10px 8px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+button:disabled {
+  filter: grayscale(0.8);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.meta {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+}
+
+.danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .garmin-grid,
+  .garmin-actions,
+  .run-actions {
+    grid-template-columns: 1fr;
+  }
+
+  #petCanvas {
+    width: 210px;
+    height: 210px;
+  }
+
+  .stat-row {
+    grid-template-columns: 78px 1fr 38px;
+    font-size: 9px;
+  }
+
+  .training-grid {
+    grid-template-columns: 104px 1fr;
+  }
+}

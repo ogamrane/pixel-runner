@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pixel Runner Pet",
+  "version": "0.1.0",
+  "identifier": "com.pixelrunner.pet",
+  "build": {
+    "beforeDevCommand": "PORT=4312 npm run start",
+    "devUrl": "http://localhost:4312",
+    "frontendDist": "../desktop-dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Pixel Runner Pet",
+        "width": 760,
+        "height": 980,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["icons/icon.png"]
+  }
+}

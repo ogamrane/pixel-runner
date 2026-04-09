@@ -1,0 +1,21 @@
+{
+  "name": "pixel-pet-training-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pixel Tamagotchi training companion with Garmin Connect sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:desktop-assets": "node scripts/build-desktop-assets.js",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "npm run build:desktop-assets && tauri build"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "garmin-connect": "^1.6.2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}
