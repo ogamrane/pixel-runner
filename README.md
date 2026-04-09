@@ -1,12 +1,10 @@
 # 🏃 Pixel Runner Pet
 
+![Pixel Runner Pet Banner](./docs/pixel-runner-banner.svg)
+
 A retro, pixel-art **training companion** inspired by Tamagotchi.
 
 Your pet reacts to your running rhythm: when training is consistent, it thrives; when recovery is needed, it asks for rest. The app connects to Garmin Connect (through a local backend), fetches training signals, and maps them to pet mood/stats.
-
-![Pixel Runner Pet UI](./docs/screenshot.png)
-
-> No screenshot yet? Remove or replace the image path above before publishing.
 
 ---
 
